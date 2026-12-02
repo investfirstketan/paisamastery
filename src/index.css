@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+/* ───────────────────────────── THEME ─────────────────────────────
+   Brand colours, fonts and shadows. Change them here and the whole site updates.
+   Use them as Tailwind classes:  bg-brand-500  text-ink  font-display  shadow-soft  */
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Lexend", "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --color-brand-50: #ecfdf5;
+  --color-brand-100: #d1fae5;
+  --color-brand-200: #a7f3d0;
+  --color-brand-300: #6ee7b7;
+  --color-brand-400: #10b981;
+  --color-brand-500: #059669;
+  --color-brand-600: #047857;
+  --color-brand-700: #065f46;
+
+  --color-ink: #0f172a;      /* headings */
+  --color-body: #334155;     /* paragraph text */
+  --color-muted: #64748b;    /* secondary text */
+  --color-faint: #94a3b8;    /* hints */
+  --color-line: #e5e7eb;     /* borders */
+  --color-canvas: #f8fafc;   /* app background */
+  --color-navy: #111827;     /* footer */
+
+  --shadow-soft: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(15, 23, 42, 0.07);
+  --shadow-brand: 0 8px 20px -6px rgba(5, 150, 105, 0.5);
+  --shadow-pop: 0 16px 36px -10px rgba(15, 23, 42, 0.22), 0 2px 6px rgba(15, 23, 42, 0.05);
+
+  --animate-bob: bob 5s ease-in-out infinite;
+  --animate-pop-in: pop-in 0.15s ease-out;
+  @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+  @keyframes pop-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-white font-sans text-body antialiased; }
+  h1, h2, h3, h4 { @apply font-display text-ink tracking-[-0.01em]; }
+  button { cursor: pointer; }
+}
+
+/* ─────────────────────── SMALL REUSABLE PIECES ─────────────────────── */
+@layer components {
+  /* Range slider (thumb styles need CSS pseudo-elements) */
+  .range { @apply h-1.5 w-full cursor-pointer appearance-none rounded-full bg-line outline-none; }
+  .range::-webkit-slider-thumb { @apply size-[18px] appearance-none rounded-full border-4 border-brand-500 bg-white; box-shadow: 0 2px 6px rgba(5,150,105,.35); }
+  .range::-moz-range-thumb { @apply size-3 rounded-full border-4 border-brand-500 bg-white; }
+  .range:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px rgba(16,185,129,.25); }
+
+  /* Remove number-input spinners */
+  .no-spin::-webkit-outer-spin-button, .no-spin::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .no-spin { -moz-appearance: textfield; }
+
+  /* Fade-up on scroll (see <Reveal>) */
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  .dot-grid { background-image: radial-gradient(rgba(255,255,255,.12) 1px, transparent 1px); background-size: 22px 22px; }
+  .line-grid { background-image: linear-gradient(rgba(15,23,42,.03) 1px, transparent 1px), linear-gradient(90deg, rgba(15,23,42,.03) 1px, transparent 1px); background-size: 32px 32px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .animate-bob { animation: none; }
+}
